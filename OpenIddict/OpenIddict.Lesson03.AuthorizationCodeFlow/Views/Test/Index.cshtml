@@ -1,0 +1,46 @@
+@{
+    ViewData["Title"] = "OAuth Test";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-header">
+                    <h3>OAuth 2.0 Authorization Flow Test</h3>
+                </div>
+                <div class="card-body">
+                    <h5>Test the Authorization Flow</h5>
+                    <p>Click the button below to start the OAuth 2.0 authorization code flow:</p>
+                    
+                    <a href="@Url.Action("Authorize", "Test")" class="btn btn-primary">
+                        Start Authorization Flow
+                    </a>
+                    
+                    <hr />
+                    
+                    <h5>Manual Testing</h5>
+                    <p>You can also test the endpoints manually:</p>
+                    
+                    <div class="mb-3">
+                        <strong>Authorization Endpoint:</strong><br />
+                        <code>/connect/authorize?response_type=code&client_id=client-app&redirect_uri=https://oauth.pstmn.io/v1/callback&scope=profile email&state=12345</code>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <strong>Token Endpoint:</strong><br />
+                        <code>POST /connect/token</code><br />
+                        <small>Content-Type: application/x-www-form-urlencoded</small><br />
+                        <small>Body: grant_type=authorization_code&code={authorization_code}&client_id=client-app&client_secret=client-secret&redirect_uri=https://oauth.pstmn.io/v1/callback</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <strong>Test Credentials:</strong><br />
+                        <small>Username: test-user</small><br />
+                        <small>Password: test-password</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

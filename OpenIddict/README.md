@@ -188,3 +188,4 @@ On the world of OAuth 2.0 and OpenID Connect, not all tokens are created equal. 
 ## Section 3: Authentication Made Simple (No Sweat!)
 
 - Login
+- Authorization Code Flow

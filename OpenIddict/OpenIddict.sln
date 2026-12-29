@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OpenIddict.Lesson01", "Open
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OpenIddict.Lesson03.Login", "OpenIddict.Lesson03.Login\OpenIddict.Lesson03.Login.csproj", "{1680E10C-F87A-4579-915E-BB482817E3DF}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OpenIddict.Lesson03.AuthorizationCodeFlow", "OpenIddict.Lesson03.AuthorizationCodeFlow\OpenIddict.Lesson03.AuthorizationCodeFlow.csproj", "{B87BD9D5-CF69-4D07-A00C-A17CDC893697}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,10 @@ Global
 		{1680E10C-F87A-4579-915E-BB482817E3DF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1680E10C-F87A-4579-915E-BB482817E3DF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{1680E10C-F87A-4579-915E-BB482817E3DF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B87BD9D5-CF69-4D07-A00C-A17CDC893697}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B87BD9D5-CF69-4D07-A00C-A17CDC893697}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B87BD9D5-CF69-4D07-A00C-A17CDC893697}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B87BD9D5-CF69-4D07-A00C-A17CDC893697}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
