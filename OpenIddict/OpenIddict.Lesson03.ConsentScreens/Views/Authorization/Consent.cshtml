@@ -1,0 +1,66 @@
+﻿@model OpenIddict.Lesson03.ConsentScreens.Models.ConsentViewModel
+@{
+    ViewData["Title"] = "Authorize Access";
+    // If you have any other ViewData (e.g. nav selection), set it here
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"]</title>
+    <!-- Reuse your login.css so the card, buttons, fonts, etc. all match -->
+    <link rel="stylesheet" href="~/css/login.css" />
+    <!-- If your dashboard has extra styles, include them too -->
+    <link rel="stylesheet" href="~/css/dashboard.css" />
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <h1>Authorize Access</h1>
+                <p>
+                    <strong>@Model.ApplicationName</strong> is requesting
+                    the following permissions:
+                </p>
+            </div>
+
+            <!-- Display each scope as a little badge, styled similarly to your app -->
+            <div class="scopes-list">
+                @foreach (var scope in Model.Scope.Split(' '))
+                {
+                    <span class="scope-chip">@scope</span>
+                }
+            </div>
+
+            <div class="form-footer">
+                <!-- Allow form -->
+                <form action="/connect/authorize/accept" method="post" class="login-form">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="client_id" value="@Model.ClientId" />
+                    <input type="hidden" name="redirect_uri" value="@Model.RedirectUri" />
+                    <input type="hidden" name="scope" value="@Model.Scope" />
+                    <input type="hidden" name="response_type" value="@Model.ResponseType" />
+                    <input type="hidden" name="state" value="@Model.State" />
+                    <input type="hidden" name="code_challenge" value="@Model.CodeChallenge" />
+                    <input type="hidden" name="code_challenge_method" value="@Model.CodeChallengeMethod" />
+                    <button type="submit" class="btn btn-primary">Allow</button>
+                </form>
+
+                <!-- Deny form -->
+                <form action="/connect/authorize/deny" method="post" class="login-form">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="client_id" value="@Model.ClientId" />
+                    <input type="hidden" name="redirect_uri" value="@Model.RedirectUri" />
+                    <input type="hidden" name="scope" value="@Model.Scope" />
+                    <input type="hidden" name="response_type" value="@Model.ResponseType" />
+                    <input type="hidden" name="state" value="@Model.State" />
+                    <input type="hidden" name="code_challenge" value="@Model.CodeChallenge" />
+                    <input type="hidden" name="code_challenge_method" value="@Model.CodeChallengeMethod" />
+                    <button type="submit" class="btn btn-secondary">Deny</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

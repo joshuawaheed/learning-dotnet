@@ -1,0 +1,154 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 class="sidebar-title">Dashboard</h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul class="nav-menu">
+                    <li class="nav-item active">
+                        <a href="@Url.Action("Index", "Dashboard")" class="nav-link">
+                            <span class="nav-icon">🏠</span>
+                            <span class="nav-text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="@Url.Action("Index", "Users")" class="nav-link">
+                            <span class="nav-icon">👥</span>
+                            <span class="nav-text">Users</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="@Url.Action("Index", "Roles")" class="nav-link">
+                            <span class="nav-icon">🔐</span>
+                            <span class="nav-text">Roles</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="@Url.Action("Index", "Clients")" class="nav-link">
+                            <span class="nav-icon">🔑</span>
+                            <span class="nav-text">OAuth Clients</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="@Url.Action("MyConsents", "Consent")" class="nav-link">
+                            <span class="nav-icon">✅</span>
+                            <span class="nav-text">My Consents</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <span class="nav-icon">📊</span>
+                            <span class="nav-text">Analytics</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <span class="nav-icon">⚙️</span>
+                            <span class="nav-text">Settings</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <span class="nav-icon">📁</span>
+                            <span class="nav-text">Files</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <span class="nav-icon">🔔</span>
+                            <span class="nav-text">Notifications</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <form method="post" action="@Url.Action("Logout", "Login")">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="sidebar-logout-btn">
+                        <span class="nav-icon">🚪</span>
+                        <span class="nav-text">Logout</span>
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="dashboard-header">
+                <div class="welcome-section">
+                    <h1>Welcome back, @User.Identity.Name!</h1>
+                    <p class="welcome-subtitle">Here's what's happening with your account today.</p>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <div class="dashboard-card">
+                    <h2 class="card-title">
+                        <span class="card-icon">📊</span>
+                        Overview
+                    </h2>
+                    <div class="card-content">
+                        <p>Quick overview of your account activity and statistics.</p>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-number">24</span>
+                                <span class="stat-label">Total Items</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">12</span>
+                                <span class="stat-label">Active</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <h2 class="card-title">
+                        <span class="card-icon">🚀</span>
+                        Quick Actions
+                    </h2>
+                    <div class="card-content">
+                        <p>Common tasks and shortcuts to help you get things done faster.</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <h2 class="card-title">
+                        <span class="card-icon">📈</span>
+                        Analytics
+                    </h2>
+                    <div class="card-content">
+                        <p>Track your progress and performance metrics over time.</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <h2 class="card-title">
+                        <span class="card-icon">⚙️</span>
+                        Settings
+                    </h2>
+                    <div class="card-content">
+                        <p>Manage your account preferences and configuration options.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

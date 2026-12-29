@@ -189,3 +189,5 @@ On the world of OAuth 2.0 and OpenID Connect, not all tokens are created equal. 
 
 - Login
 - Authorization Code Flow
+- Consent Screens
+  - https://localhost:7138/connect/authorize?client_id=test-client&response_type=code&scope=openid%20profile%20api&redirect_uri=https://oauth.pstmn.io/v1/callback&code_challenge=abc123&code_challenge_method=plain
