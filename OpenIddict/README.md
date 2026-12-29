@@ -184,3 +184,7 @@ On the world of OAuth 2.0 and OpenID Connect, not all tokens are created equal. 
     * Refresh tokens are typically long-lived
     * Requires the **offline_access** scope during initial authorization
     * Returns new Access and ID Tokens
+
+## Section 3: Authentication Made Simple (No Sweat!)
+
+- Login

@@ -1,0 +1,285 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 class="sidebar-title">Dashboard</h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul class="nav-menu">
+                    <li class="nav-item active">
+                        <a href="@Url.Action("Index", "Dashboard")" class="nav-link">
+                            <span class="nav-icon">🏠</span>
+                            <span class="nav-text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="@Url.Action("Index", "Users")" class="nav-link">
+                            <span class="nav-icon">👥</span>
+                            <span class="nav-text">Users</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="@Url.Action("Index", "Roles")" class="nav-link">
+                            <span class="nav-icon">🔐</span>
+                            <span class="nav-text">Roles</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="@Url.Action("Index", "Clients")" class="nav-link">
+                            <span class="nav-icon">🔑</span>
+                            <span class="nav-text">OAuth Clients</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="@Url.Action("MyConsents", "Consent")" class="nav-link">
+                            <span class="nav-icon">✅</span>
+                            <span class="nav-text">My Consents</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <span class="nav-icon">📊</span>
+                            <span class="nav-text">Analytics</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <span class="nav-icon">⚙️</span>
+                            <span class="nav-text">Settings</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <span class="nav-icon">📁</span>
+                            <span class="nav-text">Files</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <span class="nav-icon">🔔</span>
+                            <span class="nav-text">Notifications</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <form method="post" action="@Url.Action("Logout", "Login")">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="sidebar-logout-btn">
+                        <span class="nav-icon">🚪</span>
+                        <span class="nav-text">Logout</span>
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="dashboard-header">
+                <div class="welcome-section">
+                    <h1>Welcome back, @ViewBag.Username!</h1>
+                    <p class="welcome-subtitle">OpenIddict Password Flow - Authentication Successful</p>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <!-- OpenIddict Information Card -->
+                <div class="dashboard-card">
+                    <h2 class="card-title">
+                        <span class="card-icon">🔐</span>
+                        OpenIddict Authentication Info
+                    </h2>
+                    <div class="card-content">
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <strong>Username:</strong> @ViewBag.Username
+                            </div>
+                            <div class="info-item">
+                                <strong>Authentication Method:</strong> OpenIddict Password Flow
+                            </div>
+                            <div class="info-item">
+                                <strong>Token Endpoint:</strong> /connect/token
+                            </div>
+                            <div class="info-item">
+                                <strong>Grant Type:</strong> password
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Access Token Card -->
+                <div class="dashboard-card">
+                    <h2 class="card-title">
+                        <span class="card-icon">🎫</span>
+                        Access Token
+                    </h2>
+                    <div class="card-content">
+                        @if (!string.IsNullOrEmpty(ViewBag.AccessToken))
+                        {
+                            <div class="token-container">
+                                <p><strong>JWT Access Token:</strong></p>
+                                <div class="token-display">
+                                    <code>@ViewBag.AccessToken</code>
+                                </div>
+                                <p class="token-note">This token was obtained from the OpenIddict authorization server using the password flow.</p>
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="error-message">No access token available. Authentication may have failed.</p>
+                        }
+                    </div>
+                </div>
+
+                <!-- API Response Card -->
+                <div class="dashboard-card">
+                    <h2 class="card-title">
+                        <span class="card-icon">🌐</span>
+                        Protected API Response
+                    </h2>
+                    <div class="card-content">
+                        @if (!string.IsNullOrEmpty(ViewBag.ApiResponse))
+                        {
+                            <div class="api-response">
+                                <p><strong>API Call Result:</strong></p>
+                                <div class="response-display">
+                                    <pre>@ViewBag.ApiResponse</pre>
+                                </div>
+                                <p class="api-note">This data was retrieved from a protected API endpoint using the access token.</p>
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="error-message">No API response available. The API call may have failed.</p>
+                        }
+                    </div>
+                </div>
+
+                <!-- Flow Explanation Card -->
+                <div class="dashboard-card">
+                    <h2 class="card-title">
+                        <span class="card-icon">📋</span>
+                        Password Flow Process
+                    </h2>
+                    <div class="card-content">
+                        <div class="flow-steps">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <span class="step-text">User submits credentials on login form</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <span class="step-text">Client makes token request to /connect/token</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <span class="step-text">OpenIddict validates credentials against database</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <span class="step-text">Authorization server issues JWT access token</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">5</span>
+                                <span class="step-text">Client stores token and uses it for API calls</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <style>
+        .info-grid {
+            display: grid;
+            gap: 10px;
+        }
+        
+        .info-item {
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+        
+        .token-container, .api-response {
+            margin-top: 10px;
+        }
+        
+        .token-display, .response-display {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        
+        .token-display code {
+            word-break: break-all;
+            font-size: 12px;
+        }
+        
+        .response-display pre {
+            margin: 0;
+            white-space: pre-wrap;
+            font-size: 12px;
+        }
+        
+        .token-note, .api-note {
+            font-size: 12px;
+            color: #6c757d;
+            font-style: italic;
+        }
+        
+        .error-message {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        
+        .flow-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .step-number {
+            background: #007bff;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .step-text {
+            flex: 1;
+        }
+    </style>
+</body>
+</html>
